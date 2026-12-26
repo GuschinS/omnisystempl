@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://osgps.pl/sitemap.xml

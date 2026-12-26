@@ -1,13 +1,13 @@
 // src/components/Devices.jsx
-import FMT100 from '../assets/img/FMT100.webp';
-import FMP100 from '../assets/img/FMP100.webp';
-import FMB020 from '../assets/img/FMB020.webp';
-import FMB920 from '../assets/img/FMB920.webp';
-import FMB965 from '../assets/img/FMB965.webp';
-import TFT100 from '../assets/img/TFT100.webp';
-import GH5200 from '../assets/img/GH5200.webp';
-import TAT100 from '../assets/img/TAT100.webp';
-import FMB003 from '../assets/img/FMB003.webp';
+import FMT100 from '../assets/img/fmt100.webp';
+import FMP100 from '../assets/img/fmp100.webp';
+import FMB020 from '../assets/img/fmb020.webp';
+import FMB920 from '../assets/img/fmb920.webp';
+import FMB965 from '../assets/img/fmb965.webp';
+import TFT100 from '../assets/img/tft100.webp';
+import GH5200 from '../assets/img/gh5200.webp';
+import TAT100 from '../assets/img/tat100.webp';
+import FMB003 from '../assets/img/fmb003.webp';
 
 export default function Devices() {
   return (

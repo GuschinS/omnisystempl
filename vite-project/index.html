@@ -1,11 +1,216 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMNISystem</title>
+    <title>Monitoring GPS Gdańsk i Polska | Floty, transport, sport | OMNI System</title>
+    <meta name="description" content="OMNI System z Gdańska wdraża monitoring GPS dla firm w Polsce: floty, transport, pojazdy, maszyny, wydarzenia sportowe, regaty i mapy live." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0057A3" />
+    <meta name="author" content="OMNI System" />
+    <meta name="geo.region" content="PL-22" />
+    <meta name="geo.placename" content="Gdańsk" />
+    <link rel="canonical" href="https://osgps.pl/" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OMNI System" />
+    <meta property="og:title" content="Monitoring GPS Gdańsk i Polska | OMNI System" />
+    <meta property="og:description" content="Monitoring GPS dla firm, flot, transportu, wydarzeń sportowych i regat. OMNI System z Gdańska obsługuje klientów w całej Polsce." />
+    <meta property="og:url" content="https://osgps.pl/" />
+    <meta property="og:image" content="https://osgps.pl/og-image.png" />
+    <meta property="og:image:width" content="1273" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="OMNI System - monitoring GPS w Polsce" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Monitoring GPS Gdańsk i Polska | OMNI System" />
+    <meta name="twitter:description" content="OMNI System z Gdańska wdraża monitoring GPS dla flot, pojazdów, wydarzeń sportowych i regat w Polsce." />
+    <meta name="twitter:image" content="https://osgps.pl/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://osgps.pl/#organization",
+            "name": "OMNI System",
+            "url": "https://osgps.pl/",
+            "logo": "https://osgps.pl/icon.svg",
+            "image": "https://osgps.pl/og-image.png",
+            "email": "info@osgps.pl",
+            "telephone": "+48 797 807 995",
+            "taxID": "5833439805",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Kazimierza Porębskiego 13/29",
+              "postalCode": "80-180",
+              "addressLocality": "Gdańsk",
+              "addressCountry": "PL"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Polska"
+            },
+            "knowsLanguage": ["pl", "ru"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+48 797 807 995",
+              "email": "info@osgps.pl",
+              "contactType": "customer service",
+              "areaServed": "PL",
+              "availableLanguage": ["Polish", "Russian"]
+            },
+            "sameAs": [
+              "https://sklep.osgps.pl/",
+              "https://regatta.osgps.pl/",
+              "https://sport.osgps.pl/"
+            ],
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Monitoring GPS floty i transportu",
+                  "areaServed": "Polska"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Monitoring GPS wydarzeń sportowych",
+                  "areaServed": "Polska"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Monitoring GPS regat Omni Regatta",
+                  "areaServed": "Polska"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://osgps.pl/#website",
+            "url": "https://osgps.pl/",
+            "name": "OMNI System / osgps.pl",
+            "inLanguage": "pl-PL",
+            "publisher": {
+              "@id": "https://osgps.pl/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://osgps.pl/#gps-monitoring",
+            "name": "Monitoring GPS dla firm, transportu i wydarzeń sportowych",
+            "serviceType": "Monitoring GPS",
+            "provider": {
+              "@id": "https://osgps.pl/#organization"
+            },
+            "areaServed": [
+              {
+                "@type": "Country",
+                "name": "Polska"
+              },
+              {
+                "@type": "City",
+                "name": "Gdańsk"
+              }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Kierunki OMNI System",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "url": "https://osgps.pl/#features",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Monitoring GPS transportu i flot"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "url": "https://sport.osgps.pl/",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Monitoring GPS wydarzeń sportowych"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "url": "https://regatta.osgps.pl/",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Omni Regatta"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://osgps.pl/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Czy można zainstalować system monitoringu na pojeździe lub urządzeniu innym niż samochód?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tak, można podłączyć do każdego urządzenia posiadającego własne źródło zasilania o napięciu od 8 do 30 V. Istnieją również modele terminali pracujące przy napięciu do 89 V."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Jak długo przechowywana jest historia przejazdów?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dane są przechowywane na serwerze monitoringu przez 1 rok."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Czy urządzenie zabezpieczy mój samochód przed kradzieżą?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Urządzenie GPS nie zastępuje pełnego systemu antykradzieżowego. Może jednak wspierać ochronę pojazdu jako dodatkowe źródło informacji o lokalizacji. W zależności od modelu możliwa jest praca według harmonogramu i okresowe przesyłanie pozycji na serwer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Czy mogę przenieść urządzenie do innego samochodu przy sprzedaży obecnego?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oczywiście, taka możliwość istnieje. Po prostu przenieś urządzenie do innego samochodu i zmień nazwę pojazdu w systemie monitoringu. Możesz też skontaktować się z nami, aby uzyskać pomoc."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Czy urządzenia są wodoodporne?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Istnieją modele terminali z ochroną IP68."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Ile urządzeń/pojazdów mogę mieć na jednym koncie?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Konto może obsługiwać wiele pojazdów i urządzeń na jednej mapie. Zakres konfiguracji dobieramy do wielkości floty oraz sposobu pracy firmy."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -4,56 +4,79 @@ import logo from '../assets/logo.png';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setMenuOpen(false); // Zamknij menu po kliknięciu
-    }
-  };
+  const isHomePage = window.location.pathname === "/" || window.location.pathname.endsWith("/index.html");
+  const sectionHref = (hash) => (isHomePage ? hash : `/${hash}`);
 
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <a href="#" className="flex items-center">
+        <a href={isHomePage ? "#home" : "/"} className="flex items-center">
           <img
             src={logo}
-            alt="Omnisystem Logo"
-            className="h-24 md:h-32 w-auto"
+            alt="OMNI System"
+            width="1273"
+            height="600"
+            decoding="async"
+            fetchPriority="high"
+            className="site-logo w-auto"
           />
         </a>
 
         {/* Burger dla urządzeń mobilnych */}
         <button
-          className="md:hidden text-gray-700"
+          className="lg:hidden text-2xl text-gray-700"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Otwórz menu"
         >
           ☰
         </button>
 
         {/* Menu desktopowe */}
-        <nav className="hidden md:flex space-x-6">
+        <nav className="hidden lg:flex items-center gap-4 text-sm xl:gap-6 xl:text-base">
           <a
-            href="#features"
+            href={sectionHref("#directions")}
             className="text-primary hover:text-accent transition-colors cursor-pointer"
           >
-            Funkcje
+            Kierunki
           </a>
           <a
-            href="#devices"
+            href={sectionHref("#features")}
             className="text-primary hover:text-accent transition-colors cursor-pointer"
           >
-            Urządzenia
+            Transport
           </a>
           <a
-            href="#faq"
+            href={sectionHref("#platformy")}
+            className="text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Forguard/Wialon
+          </a>
+          <a
+            href={sectionHref("#sport-monitoring")}
+            className="text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Sport
+          </a>
+          <a
+            href={sectionHref("#regatta")}
+            className="text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Regatta
+          </a>
+          <a
+            href={sectionHref("#shop")}
+            className="text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Sklep
+          </a>
+          <a
+            href={sectionHref("#faq")}
             className="text-primary hover:text-accent transition-colors cursor-pointer"
           >
             FAQ
           </a>
           <a
-            href="#contact"
+            href={sectionHref("#contact")}
             className="text-primary hover:text-accent transition-colors cursor-pointer"
           >
             Kontakt
@@ -63,30 +86,58 @@ export default function Header() {
 
       {/* Menu mobilne */}
       {menuOpen && (
-        <nav className="md:hidden bg-white shadow-lg px-4 py-2 space-y-3">
+        <nav className="lg:hidden bg-white shadow-lg px-4 py-2 space-y-3">
           <a
-            href="#features"
+            href={sectionHref("#directions")}
             onClick={() => setMenuOpen(false)}
             className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
           >
-            Funkcje
+            Kierunki
           </a>
           <a
-            href="#devices"
+            href={sectionHref("#features")}
             onClick={() => setMenuOpen(false)}
             className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
           >
-            Urządzenia
+            Transport
           </a>
           <a
-            href="#faq"
+            href={sectionHref("#platformy")}
+            onClick={() => setMenuOpen(false)}
+            className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Forguard/Wialon
+          </a>
+          <a
+            href={sectionHref("#sport-monitoring")}
+            onClick={() => setMenuOpen(false)}
+            className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Sport
+          </a>
+          <a
+            href={sectionHref("#regatta")}
+            onClick={() => setMenuOpen(false)}
+            className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Regatta
+          </a>
+          <a
+            href={sectionHref("#shop")}
+            onClick={() => setMenuOpen(false)}
+            className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Sklep
+          </a>
+          <a
+            href={sectionHref("#faq")}
             onClick={() => setMenuOpen(false)}
             className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
           >
             FAQ
           </a>
           <a
-            href="#contact"
+            href={sectionHref("#contact")}
             onClick={() => setMenuOpen(false)}
             className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
           >
