@@ -4,7 +4,7 @@ import logo from '../assets/logo.png';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const isHomePage = window.location.pathname === "/" || window.location.pathname.endsWith("/index.html");
+  const isHomePage = ["/", "/index.html"].includes(window.location.pathname);
   const sectionHref = (hash) => (isHomePage ? hash : `/${hash}`);
 
   return (
@@ -16,7 +16,7 @@ export default function Header() {
             alt="OMNI System"
             width="1273"
             height="600"
-            decoding="async"
+            decoding="sync"
             fetchPriority="high"
             className="site-logo w-auto"
           />
@@ -26,9 +26,9 @@ export default function Header() {
         <button
           className="lg:hidden text-2xl text-gray-700"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Otwórz menu"
+          aria-label={menuOpen ? "Zamknij menu" : "Otwórz menu"}
         >
-          ☰
+          {menuOpen ? "×" : "☰"}
         </button>
 
         {/* Menu desktopowe */}

@@ -4,18 +4,21 @@ import { useEffect, useState } from 'react';
 export default function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
-  // Показать кнопку при прокрутке
   useEffect(() => {
+    const footer = document.querySelector('footer');
     const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 300);
+      const overlap = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      document.documentElement.style.setProperty('--footer-overlap', overlap + 'px');
     };
 
+    toggleVisibility();
     window.addEventListener('scroll', toggleVisibility);
-    return () => window.removeEventListener('scroll', toggleVisibility);
+    window.addEventListener('resize', toggleVisibility);
+    return () => {
+      window.removeEventListener('scroll', toggleVisibility);
+      window.removeEventListener('resize', toggleVisibility);
+    };
   }, []);
 
   // Прокрутка вверх
@@ -30,7 +33,7 @@ export default function BackToTop() {
     isVisible && (
       <button
         onClick={scrollToTop}
-        className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary transition-colors"
+        className="fixed bottom-[calc(1.5rem+var(--footer-overlap,0px))] right-6 z-40 w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary transition-colors"
         aria-label="Powrót do góry"
       >
         ↑

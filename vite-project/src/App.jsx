@@ -14,6 +14,7 @@ import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import ForguardWialonPage from './pages/ForguardWialonPage';
+import PrivacyPage from './pages/PrivacyPage';
 
 export default function App() {
   const isForguardWialonPage = window.location.pathname.includes('/forguard-wialon');
@@ -21,7 +22,9 @@ export default function App() {
   return (
     <div>
       <Header />
-      {isForguardWialonPage ? (
+      {window.location.pathname.startsWith('/polityka-prywatnosci/') ? (
+        <PrivacyPage />
+      ) : isForguardWialonPage ? (
         <ForguardWialonPage />
       ) : (
         <main>

@@ -202,6 +202,7 @@ export default function ForguardWialonPage() {
               <a
                 className="rounded border border-white px-4 py-2 text-center font-semibold text-white transition-colors hover:bg-white hover:text-primary"
                 href="https://sklep.osgps.pl/subskrypcja-sim/"
+                target="_blank" rel="noopener noreferrer"
               >
                 Lokalizator z SIM i subskrypcją
               </a>
@@ -255,6 +256,7 @@ export default function ForguardWialonPage() {
             <a
               className="mt-5 inline-block font-semibold text-primary underline"
               href="https://demo-forguard.gps-trace.com/units/all"
+              target="_blank" rel="noopener noreferrer"
             >
               Wypróbuj demo Forguard
             </a>
@@ -421,12 +423,13 @@ export default function ForguardWialonPage() {
                 tylko mapą z punktami, ale narzędziem dopasowanym do codziennej pracy.
               </p>
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-                <a className="btn-primary text-center" href="https://sklep.osgps.pl/subskrypcja-sim/">
+                <a className="btn-primary text-center" href="https://sklep.osgps.pl/subskrypcja-sim/" target="_blank" rel="noopener noreferrer">
                   Wybierz lokalizator z subskrypcją
                 </a>
                 <a
                   className="rounded border border-primary px-4 py-2 text-center font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
                   href="https://sklep.osgps.pl/"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   Przejdź do sklepu GPS
                 </a>

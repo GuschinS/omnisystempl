@@ -1,5 +1,5 @@
 
-/* src/index.css */
+@import '@fontsource-variable/inter/index.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,14 +9,11 @@
   @apply bg-accent hover:bg-primary text-white px-4 py-2 rounded transition-colors;
 }
 
-.site-logo {
-  height: 5.4rem;
-}
+:root { --header-height: 5.4rem; }
+.site-logo { height: var(--header-height); }
 
 @media (min-width: 768px) {
-  .site-logo {
-    height: 7.2rem;
-  }
+  :root { --header-height: 7.2rem; }
 }
 
 @media (hover: none) {
@@ -31,7 +28,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', sans-serif;
   line-height: 1.6;
   color: #1a1a1a;
 }
@@ -55,8 +52,23 @@ h6 {
   padding-right: 1rem;
 }
 
-section[id] {
-  scroll-margin-top: 5rem; /* ≈ 80px */
+main [id] {
+  scroll-margin-top: var(--header-height);
+}
+
+#faq summary::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  margin: .4rem .25rem 0 auto;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+#faq details[open] summary::after {
+  transform: translateY(.25rem) rotate(225deg);
 }
 
 

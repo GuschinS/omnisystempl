@@ -11,7 +11,7 @@ module.exports = {
         darkBg: "#121212",
       },
       fontFamily: {
-        sans: ['"Inter"', 'sans-serif'],
+        sans: ['"Inter Variable"', 'sans-serif'],
       },
       container: {
         center: true,

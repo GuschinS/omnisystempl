@@ -24,6 +24,6 @@ jobs:
       - run: npm run quality
       - name: Check release files
         run: |
-          for file in index.html forguard-wialon/index.html .htaccess sitemap.xml robots.txt og-image.png; do
+          for file in index.html forguard-wialon/index.html polityka-prywatnosci/index.html .htaccess sitemap.xml robots.txt og-image.png; do
             test -s "dist/$file"
           done

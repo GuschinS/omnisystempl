@@ -43,6 +43,11 @@ export default function ContactForm() {
             maxLength="3000"
             className="w-full p-3 rounded text-black"
           ></textarea>
+          <p className="text-sm">
+            Administratorem danych jest OMNI System Sergei Gushchin. Użyjemy Twoich danych,
+            aby odpowiedzieć na wiadomość. Formularz obsługuje Formspree.
+            Więcej informacji znajdziesz w <a className="underline" href="/polityka-prywatnosci/">polityce prywatności</a>.
+          </p>
           <button type="submit" className="bg-accent hover:bg-primary px-6 py-3 rounded text-white">Wyślij</button>
         </form>
       </div>

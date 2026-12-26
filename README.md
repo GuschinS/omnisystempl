@@ -1,8 +1,8 @@
 # OMNI System | osgps.pl
 
 Polska strona firmowa (React, Vite, Tailwind). Repozytorium obejmuje
-https://osgps.pl/ i https://osgps.pl/forguard-wialon/, bez subdomen.
-Obie strony mają własne pliki HTML i wspólny kod w vite-project/src.
+https://osgps.pl/, /forguard-wialon/ i /polityka-prywatnosci/, bez subdomen.
+Strony mają własne pliki HTML i wspólny kod w vite-project/src.
 
 ## Praca lokalna
 
@@ -22,7 +22,7 @@ npm run build
 npm run preview
 ~~~
 
-Sprawdź obie strony i nawigację mobilną. Podgląd Vite nie interpretuje
+Sprawdź wszystkie strony i nawigację mobilną. Podgląd Vite nie interpretuje
 reguł Apache z public/.htaccess. GitHub Actions sprawdza instalację, lint,
 build i pliki wynikowe po push i przy pull requestach. Nie publikuje strony.
 
@@ -59,7 +59,7 @@ Po sprawdzeniu kopii i listy zmian opublikuj zawartość dist razem z .htaccess:
 rsync -avc dist/ "$dest"
 ~~~
 
-Nie używaj --delete. Sprawdź HTTPS, obie strony, obrazy, robots.txt,
+Nie używaj --delete. Sprawdź HTTPS, wszystkie strony, obrazy, robots.txt,
 sitemap.xml i formularz. Zapisz SHA wdrożenia i zabezpiecz kopię poza repo.
 W razie problemów sprawdź różnice (rsync -avnc "$backup/" "$dest"),
 a następnie przywróć pliki poleceniem rsync -avc "$backup/" "$dest".

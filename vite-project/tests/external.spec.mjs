@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test('external links', async ({ page, request }) => {
   test.setTimeout(90000)
   const links = new Set()
-  for (const path of ['/', '/forguard-wialon/']) {
+  for (const path of ['/', '/forguard-wialon/', '/polityka-prywatnosci/']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
     await page.waitForSelector('h1')
     for (const href of await page.locator('a[href^="https://"]').evaluateAll(nodes => nodes.map(n => n.href))) {
