@@ -9,7 +9,7 @@ export default function LocalSeo() {
   return (
     <section className="bg-lightBg py-20" aria-labelledby="local-seo-title">
       <div className="container mx-auto px-4">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid gap-10">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
               Polska i Gdańsk

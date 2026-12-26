@@ -17,7 +17,7 @@ export default function TransportSeo() {
   return (
     <section className="bg-white py-20" aria-labelledby="transport-seo-title">
       <div className="container mx-auto px-4">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-10">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
               Monitoring GPS dla firm

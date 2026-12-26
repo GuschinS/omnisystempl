@@ -5,7 +5,7 @@ export default function PlatformsTeaser() {
   return (
     <section id="platformy" className="bg-white py-20">
       <div className="container mx-auto px-4">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <div className="grid gap-10 lg:items-center">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
               Forguard i Wialon

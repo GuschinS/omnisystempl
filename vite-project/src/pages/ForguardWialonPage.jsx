@@ -212,7 +212,7 @@ export default function ForguardWialonPage() {
 
       <section className="bg-white py-20" aria-labelledby="intro-title">
         <div className="container mx-auto px-4">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid gap-10">
             <div>
               <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
                 Dobór systemu
@@ -380,7 +380,7 @@ export default function ForguardWialonPage() {
           </div>
           <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-card">
             {comparisonRows.map((row) => (
-              <div className="grid gap-0 border-b border-gray-200 last:border-b-0 lg:grid-cols-[0.7fr_1.15fr_1.15fr]" key={row.label}>
+              <div className="grid gap-0 border-b border-gray-200 last:border-b-0" key={row.label}>
                 <div className="bg-primary p-5 font-semibold text-white lg:bg-lightBg lg:text-primary">
                   {row.label}
                 </div>
@@ -400,7 +400,7 @@ export default function ForguardWialonPage() {
 
       <section className="bg-white py-20" aria-labelledby="implementation-title">
         <div className="container mx-auto px-4">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid gap-8">
             <div>
               <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
                 Wdrożenie
@@ -438,7 +438,7 @@ export default function ForguardWialonPage() {
 
       <section className="bg-lightBg py-20" aria-labelledby="sources-title">
         <div className="container mx-auto px-4">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="grid gap-8">
             <div>
               <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
                 Dokumentacja

@@ -20,6 +20,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      - run: npm test
+      - run: npm run quality
       - name: Check release files
         run: |
           for file in index.html forguard-wialon/index.html .htaccess sitemap.xml robots.txt og-image.png; do

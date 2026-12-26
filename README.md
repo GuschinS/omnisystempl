@@ -6,7 +6,7 @@ Obie strony mają własne pliki HTML i wspólny kod w vite-project/src.
 
 ## Praca lokalna
 
-Node.js 22 LTS, npm. Po sklonowaniu repozytorium:
+Node.js 22 LTS (co najmniej 22.13 w linii 22), npm. Po sklonowaniu repozytorium:
 
 ~~~sh
 cd vite-project
@@ -25,6 +25,17 @@ npm run preview
 Sprawdź obie strony i nawigację mobilną. Podgląd Vite nie interpretuje
 reguł Apache z public/.htaccess. GitHub Actions sprawdza instalację, lint,
 build i pliki wynikowe po push i przy pull requestach. Nie publikuje strony.
+
+## Testy po zbudowaniu dist
+
+Wymagany Google Chrome i wolny port 4173. Uruchamiaj kolejno:
+
+- `npm test`: Playwright, 390 i 1440 px, menu, FAQ, obrazy, linki
+  wewnętrzne i formularz z przechwyceniem POST bez wysyłki.
+- `npm run quality`: Lighthouse dla obu stron (wydajność min. 75,
+  dostępność 85, SEO 90). Raporty JSON w test-results do kolejnego testu.
+- `npm run links`: zewnętrzne adresy HTTPS. Osobny workflow External links
+  działa w poniedziałki i na żądanie. Sprawdź ręcznie błędy 403 i 429.
 
 ## Publikacja i odtworzenie
 

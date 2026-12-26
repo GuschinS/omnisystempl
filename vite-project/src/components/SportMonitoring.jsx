@@ -9,7 +9,7 @@ const sportUses = [
 export default function SportMonitoring() {
   return (
     <section id="sport-monitoring" className="bg-white py-20">
-      <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="container mx-auto grid gap-10 px-4">
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
             Monitoring wydarzeń sportowych
