@@ -21,6 +21,7 @@ export default function ContactForm() {
           <input
             type="text"
             name="name"
+            aria-label="Imię"
             placeholder="Imię"
             required
             maxLength="120"
@@ -30,6 +31,7 @@ export default function ContactForm() {
           <input
             type="email"
             name="email"
+            aria-label="E-mail"
             placeholder="E-mail"
             required
             maxLength="160"
@@ -38,6 +40,7 @@ export default function ContactForm() {
           />
           <textarea
             name="message"
+            aria-label="Wiadomość"
             placeholder="Wiadomość"
             required
             maxLength="3000"

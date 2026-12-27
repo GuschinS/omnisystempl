@@ -27,6 +27,8 @@ export default function Header() {
           className="lg:hidden text-2xl text-gray-700"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Zamknij menu" : "Otwórz menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           {menuOpen ? "×" : "☰"}
         </button>
@@ -85,8 +87,7 @@ export default function Header() {
       </div>
 
       {/* Menu mobilne */}
-      {menuOpen && (
-        <nav className="lg:hidden bg-white shadow-lg px-4 py-2 space-y-3">
+        <nav id="mobile-menu" hidden={!menuOpen} className="lg:hidden bg-white shadow-lg px-4 py-2 space-y-3">
           <a
             href={sectionHref("#directions")}
             onClick={() => setMenuOpen(false)}
@@ -144,7 +145,6 @@ export default function Header() {
             Kontakt
           </a>
         </nav>
-      )}
     </header>
   );
 }

@@ -180,7 +180,7 @@ const comparisonRows = [
 
 export default function ForguardWialonPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section id="home" className="bg-primary text-white">
         <div className="container mx-auto px-4 py-20 md:py-28">
           <div className="max-w-4xl">

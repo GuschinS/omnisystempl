@@ -47,6 +47,12 @@ for (const width of [390, 1440]) {
       await page.goto(path)
       await expect(page.locator('h1')).toBeVisible()
       await page.addStyleTag({ content: 'html {scroll-behavior:auto !important}' })
+      await page.keyboard.press('Tab')
+      const skip = page.getByRole('link', { name: 'Przejdź do treści głównej' })
+      await expect(skip).toBeFocused()
+      await expect(skip).toBeInViewport()
+      await page.keyboard.press('Enter')
+      await expect(page.getByRole('main')).toBeFocused()
       await page.evaluate(() => Promise.all(Array.from(document.images, img => {
         img.loading = 'eager'
         return img.decode()
@@ -63,19 +69,28 @@ for (const width of [390, 1440]) {
       if (url.hash) expect(ids.get(url.pathname), href).toContain(url.hash.slice(1))
     }
     const toggle = page.locator('header button')
-    if (width < 1024) await toggle.click()
+    if (width < 1024) {
+      await expect(toggle).toHaveAttribute('aria-controls', 'mobile-menu')
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+      await toggle.click()
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+      await expect(page.locator('#mobile-menu')).toBeVisible()
+    }
     const faq = page.locator('header a[href="#faq"]:visible')
     await faq.click()
     await expect(page).toHaveURL(/#faq$/)
-    if (width < 1024) await expect(faq).toHaveCount(0)
+    if (width < 1024) {
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+      await expect(page.locator('#mobile-menu')).toBeHidden()
+    }
     const detail = page.locator('#faq details').first()
     await detail.locator('summary').click()
     await expect(detail).toHaveJSProperty('open', true)
     const form = page.locator('#contact form')
     expect(await form.evaluate(f => f.checkValidity())).toBe(false)
-    await form.locator('[name=name]').fill('Test')
-    await form.locator('[name=email]').fill('test@example.com')
-    await form.locator('[name=message]').fill('Test')
+    await form.getByLabel('Imię').fill('Test')
+    await form.getByLabel('E-mail').fill('test@example.com')
+    await form.getByLabel('Wiadomość').fill('Test')
     const target = 'https://formspree.io/f/xgvkjdjr'
     await page.route(target, route => route.fulfill({ status: 204 }))
     const sent = page.waitForRequest(target)

@@ -52,7 +52,7 @@ h6 {
   padding-right: 1rem;
 }
 
-main [id] {
+main, main [id] {
   scroll-margin-top: var(--header-height);
 }
 

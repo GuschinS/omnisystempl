@@ -1,6 +1,6 @@
 export default function PrivacyPage() {
   return (
-    <main className="container py-16">
+    <main id="main-content" tabIndex={-1} className="container py-16">
       <article className="mx-auto max-w-3xl space-y-5 text-gray-700">
         <h1 className="text-3xl font-bold text-primary">Polityka prywatności</h1>
         <h2 className="pt-4 text-xl text-primary">Kto odpowiada za Twoje dane?</h2>
