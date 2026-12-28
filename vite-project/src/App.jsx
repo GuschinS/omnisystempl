@@ -6,7 +6,7 @@ import Features from './components/Features';
 import TransportSeo from './components/TransportSeo';
 import LocalSeo from './components/LocalSeo';
 import PlatformsTeaser from './components/PlatformsTeaser';
-import SportMonitoring from './components/SportMonitoring';
+import FuelPage, { FuelIntro } from './pages/FuelPage';
 import Regatta from './components/Regatta';
 import Shop from './components/Shop';
 import Faq from './components/Faq';
@@ -25,7 +25,9 @@ export default function App() {
         Przejdź do treści głównej
       </a>
       <Header />
-      {window.location.pathname.startsWith('/polityka-prywatnosci/') ? (
+      {window.location.pathname.startsWith('/kontrola-paliwa/') ? (
+        <FuelPage />
+      ) : window.location.pathname.startsWith('/polityka-prywatnosci/') ? (
         <PrivacyPage />
       ) : isForguardWialonPage ? (
         <ForguardWialonPage />
@@ -36,8 +38,8 @@ export default function App() {
           <Features />
           <TransportSeo />
           <LocalSeo />
+          <FuelIntro />
           <PlatformsTeaser />
-          <SportMonitoring />
           <Regatta />
           <Shop />
           <Faq />

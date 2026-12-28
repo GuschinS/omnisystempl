@@ -8,16 +8,16 @@ const directions = [
     href: "#features",
   },
   {
-    title: "Monitoring wydarzeń sportowych",
-    lead: "Monitoring pozycji zawodników, tras i wydarzeń terenowych dla organizatorów, uczestników oraz widzów.",
-    items: ["mapa live", "udostępnianie linków", "archiwum przebiegu wydarzenia"],
-    cta: "Monitoring sportowy",
-    href: "#sport-monitoring",
+    title: "Kontrola paliwa",
+    lead: "Pomiar poziomu paliwa w pojazdach, maszynach i zbiornikach na terenie bazy.",
+    items: ["zużycie paliwa", "tankowania i ubytki", "bilans paliwowy firmy"],
+    cta: "Poznaj rozwiązanie",
+    href: "#paliwo",
   },
   {
     title: "Omni Regatta",
-    lead: "Rozwiązanie dla regat: prezentacja pozycji jednostek, analiza tras i komunikacja wydarzenia online.",
-    items: ["monitoring jednostek", "mapy dla widzów", "narzędzia dla organizatorów"],
+    lead: "Śledzenie regat i innych wydarzeń sportowych na żywo oraz analiza tras po zawodach.",
+    items: ["pozycje uczestników", "mapy dla widzów", "narzędzia dla organizatorów"],
     cta: "Omni Regatta",
     href: "#regatta",
   },
@@ -39,14 +39,14 @@ export default function Directions() {
             Kierunki OMNI System
           </h2>
           <p className="mt-4 text-lg text-gray-600">
-            Wybierz obszar, w którym potrzebujesz monitoringu GPS: transport,
-            wydarzenia sportowe, regaty albo katalog urządzeń i akcesoriów GPS.
+            Wybierz usługę dla swojej floty, bazy paliwowej lub zawodów sportowych
+            albo przejdź do katalogu urządzeń GPS.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {directions.map((direction) => (
             <article
-              className="rounded-lg border border-gray-200 bg-white p-6 shadow-card transition-shadow hover:shadow-hover"
+              className="flex flex-col rounded-lg border border-gray-200 bg-white p-6 shadow-card transition-shadow hover:shadow-hover"
               key={direction.title}
             >
               <h3 className="text-xl font-semibold text-primary">{direction.title}</h3>
@@ -60,7 +60,7 @@ export default function Directions() {
                 ))}
               </ul>
               <a
-                className="mt-6 inline-flex font-semibold text-accent hover:text-primary"
+                className="mt-auto pt-6 inline-flex font-semibold text-accent hover:text-primary"
                 href={direction.href}
               >
                 {direction.cta}

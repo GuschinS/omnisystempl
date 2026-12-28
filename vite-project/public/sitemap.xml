@@ -15,4 +15,9 @@
   <url>
     <loc>https://osgps.pl/polityka-prywatnosci/</loc>
   </url>
+  <url>
+    <loc>https://osgps.pl/kontrola-paliwa/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>

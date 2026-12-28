@@ -14,7 +14,7 @@ test('production CSP, local fonts and footer clearance', async ({ page }) => {
     const response = await route.fetch()
     await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': policy } })
   })
-  for (const path of ['/', '/forguard-wialon/', '/polityka-prywatnosci/']) {
+  for (const path of ['/', '/kontrola-paliwa/', '/forguard-wialon/', '/polityka-prywatnosci/']) {
     await page.goto(path)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(async () => {
@@ -43,7 +43,7 @@ for (const width of [390, 1440]) {
       ? route.continue() : route.abort())
     const ids = new Map()
     const links = []
-    for (const path of ['/polityka-prywatnosci/', '/forguard-wialon/', '/']) {
+    for (const path of ['/kontrola-paliwa/', '/polityka-prywatnosci/', '/forguard-wialon/', '/']) {
       await page.goto(path)
       await expect(page.locator('h1')).toBeVisible()
       await page.addStyleTag({ content: 'html {scroll-behavior:auto !important}' })
@@ -53,6 +53,20 @@ for (const width of [390, 1440]) {
       await expect(skip).toBeInViewport()
       await page.keyboard.press('Enter')
       await expect(page.getByRole('main')).toBeFocused()
+      if (path === '/kontrola-paliwa/') {
+        const result = page.locator('output')
+        await expect(result).toContainText(/2\s?660,00\s*zł/)
+        const price = page.getByLabel('Cena paliwa (zł/l)')
+        await price.fill('6.50')
+        await expect(result).toContainText(/2\s?470,00\s*zł/)
+        await expect(result).toContainText('380 l mniej')
+        await page.getByLabel('Stan zmierzony na koniec (l)').fill('7500')
+        await expect(result).toContainText('Bilans zgodny')
+        await expect(result).toContainText(/różnicy: 0,00\s*zł/)
+        await page.getByRole('button', { name: 'Przywróć dane przykładowe' }).click()
+        await expect(price).toHaveValue('7.00')
+        await expect(result).toContainText('380 l mniej')
+      }
       await page.evaluate(() => Promise.all(Array.from(document.images, img => {
         img.loading = 'eager'
         return img.decode()

@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        fuel: resolve(__dirname, 'kontrola-paliwa/index.html'),
         privacy: resolve(__dirname, 'polityka-prywatnosci/index.html'),
         forguardWialon: resolve(__dirname, 'forguard-wialon/index.html'),
       },

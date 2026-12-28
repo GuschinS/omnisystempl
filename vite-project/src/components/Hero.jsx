@@ -8,12 +8,12 @@ export default function Hero() {
             OMNI System / osgps.pl
           </p>
           <h1 className="text-4xl font-bold leading-tight md:text-6xl">
-            Monitoring GPS i analiza ruchu dla transportu, sportu i regat.
+            Monitoring GPS i kontrola paliwa dla firm.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-blue-50 md:text-xl">
-            OMNI System z Gdańska łączy wdrożenia dla flot firmowych,
-            monitoring wydarzeń sportowych, Omni Regatta oraz sklep z
-            urządzeniami i akcesoriami GPS.
+            Wdrażamy systemy GPS dla flot i maszyn oraz pomagamy rozliczać paliwo w firmie.
+            Z Gdańska obsługujemy klientów w całej Polsce. Zapewniamy też śledzenie
+            regat i innych zawodów na żywo.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a className="btn-primary text-center" href="#directions">

@@ -34,7 +34,7 @@ export default function Header() {
         </button>
 
         {/* Menu desktopowe */}
-        <nav className="hidden lg:flex items-center gap-4 text-sm xl:gap-6 xl:text-base">
+        <nav className="hidden lg:flex items-center gap-3 text-sm xl:gap-5 xl:text-base">
           <a
             href={sectionHref("#directions")}
             className="text-primary hover:text-accent transition-colors cursor-pointer"
@@ -48,16 +48,16 @@ export default function Header() {
             Transport
           </a>
           <a
+            href={sectionHref("#paliwo")}
+            className="text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Kontrola paliwa
+          </a>
+          <a
             href={sectionHref("#platformy")}
             className="text-primary hover:text-accent transition-colors cursor-pointer"
           >
             Forguard/Wialon
-          </a>
-          <a
-            href={sectionHref("#sport-monitoring")}
-            className="text-primary hover:text-accent transition-colors cursor-pointer"
-          >
-            Sport
           </a>
           <a
             href={sectionHref("#regatta")}
@@ -103,18 +103,18 @@ export default function Header() {
             Transport
           </a>
           <a
+            href={sectionHref("#paliwo")}
+            onClick={() => setMenuOpen(false)}
+            className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
+          >
+            Kontrola paliwa
+          </a>
+          <a
             href={sectionHref("#platformy")}
             onClick={() => setMenuOpen(false)}
             className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
           >
             Forguard/Wialon
-          </a>
-          <a
-            href={sectionHref("#sport-monitoring")}
-            onClick={() => setMenuOpen(false)}
-            className="block text-left text-primary hover:text-accent transition-colors cursor-pointer"
-          >
-            Sport
           </a>
           <a
             href={sectionHref("#regatta")}
