@@ -1,4 +1,5 @@
 // src/App.jsx
+import { useLayoutEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Directions from './components/Directions';
@@ -17,6 +18,23 @@ import ForguardWialonPage from './pages/ForguardWialonPage';
 import PrivacyPage from './pages/PrivacyPage';
 
 export default function App() {
+  useLayoutEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+
+    // The browser may have looked for the fragment before React mounted.
+    const align = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    align();
+    const initialY = window.scrollY;
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active && window.location.hash === hash && window.scrollY === initialY) align();
+    });
+    return () => { active = false; };
+  }, []);
+
   const isForguardWialonPage = window.location.pathname.includes('/forguard-wialon');
 
   return (

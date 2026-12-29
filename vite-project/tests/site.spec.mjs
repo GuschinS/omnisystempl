@@ -1,6 +1,25 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
+for (const width of [390, 1440]) {
+  test('direct section links in new tabs at ' + width, async ({ context }) => {
+    for (const id of ['features', 'regatta', 'contact']) {
+      const tab = await context.newPage()
+      await tab.setViewportSize({ width, height: 800 })
+      await tab.goto('/#' + id)
+      await tab.locator('#' + id).waitFor()
+      await tab.evaluate(() => document.fonts.ready.then(() => true))
+      await expect.poll(() => tab.evaluate(id => {
+        const top = document.getElementById(id).getBoundingClientRect().top
+        const header = document.querySelector('header').getBoundingClientRect().bottom
+        const remaining = document.documentElement.scrollHeight - innerHeight - scrollY
+        return top >= header - 2 && top < innerHeight && (top <= header + 2 || remaining <= 2)
+      }, id)).toBe(true)
+      await tab.close()
+    }
+  })
+}
+
 test('production CSP, local fonts and footer clearance', async ({ page }) => {
   const config = await readFile('dist/.htaccess', 'utf8')
   const policy = config.match(/Content-Security-Policy "([^"]+)"/)[1]
@@ -55,9 +74,67 @@ for (const width of [390, 1440]) {
       await expect(page.getByRole('main')).toBeFocused()
       if (path === '/kontrola-paliwa/') {
         const result = page.locator('output')
+        await expect(result).toContainText('8 l mniej')
+        await expect(result).toContainText('zbiorniku: 72 l')
+        const after = page.getByLabel('Stan paliwa po tankowaniu (l)')
+        await after.fill('100')
+        await expect(result).toContainText('Sprawdź odczyty')
+        await after.fill('200')
+        await expect(result).toContainText('Bilans zgodny')
+        await after.fill('192')
+        await page.getByRole('tab', { name: 'Zużycie paliwa' }).click()
+        await expect(result).toContainText('33,8 l/100 km')
+        await expect(result).toContainText(/2,37\s*zł\/km/)
+        await expect(result).toContainText(/324,80\s*zł/)
+        await expect(result).toContainText(/974\s?400,00\s*zł/)
+        const heights = await page.getByRole('slider').evaluate(async slider => {
+          const output = document.querySelector('output')
+          const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+          const sizes = new Set()
+          for (let i = 0; i <= 80; i++) {
+            setValue.call(slider, String(i))
+            slider.dispatchEvent(new Event('input', { bubbles: true }))
+            await Promise.resolve()
+            sizes.add(output.offsetHeight)
+          }
+          return [...sizes]
+        })
+        expect(heights).toHaveLength(1)
+        await page.getByRole('slider').press('Home')
+        await expect(result).toContainText('Średnio 32 l/100 km')
+        await page.getByLabel('Spalanie w ruchu').fill('26')
+        await expect(result).toContainText('Oszczędność względem normy')
+        await page.getByRole('button', { name: 'Przywróć dane przykładowe' }).click()
+        await expect(result).toContainText('4 godz. 48 min')
+        await page.getByLabel('Przebieg (km)').fill('0')
+        await expect(result).toContainText('większe od zera')
+        await page.getByRole('button', { name: 'Maszyna' }).click()
+        await expect(result).toContainText('12 l/mth')
+        await expect(result).toContainText(/84,00\s*zł\/mth/)
+        await expect(result).toContainText('30 l powyżej normy')
+        await expect(result).toContainText(/112,00\s*zł\/mth/)
+        await expect(result).toContainText(/604\s800,00\s*zł/)
+        await page.getByRole('slider').press('Home')
+        await expect(page.getByLabel('Czas pracy osprzętu')).toHaveValue('20')
+        await expect(result).toContainText(/537\s600,00\s*zł/)
+        await page.getByLabel('Liczba maszyn').fill('1')
+        await expect(result).toContainText(/26\s880,00\s*zł/)
+        await page.getByRole('slider').press('End')
+        await expect(page.getByLabel('Czas na biegu jałowym')).toHaveValue('20')
+        await page.getByLabel('Czas pracy osprzętu').fill('0')
+        await expect(result).toContainText(/21,00\s*zł\/mth/)
+        await page.getByLabel('Czas na biegu jałowym').fill('0')
+        await expect(result).toContainText('suma musi być większa od zera')
+        await page.getByRole('tab', { name: 'Autocysterny' }).click()
+        await expect(result).toContainText('30 l mniej')
+        await page.keyboard.press('ArrowRight')
+        await expect(page.getByRole('tab', { name: 'Magazyny paliw' })).toBeFocused()
         await expect(result).toContainText(/2\s?660,00\s*zł/)
         const price = page.getByLabel('Cena paliwa (zł/l)')
         await price.fill('6.50')
+        await page.getByRole('tab', { name: 'Kontrola operacyjna' }).click()
+        await expect(result).toContainText(/52,00\s*zł/)
+        await page.locator('a[href="#bilans"]').click()
         await expect(result).toContainText(/2\s?470,00\s*zł/)
         await expect(result).toContainText('380 l mniej')
         await page.getByLabel('Stan zmierzony na koniec (l)').fill('7500')
